@@ -67,6 +67,13 @@ func NewCPUCollector(logger *slog.Logger) (Collector, error) {
 	}, nil
 }
 
+func NewGPUCollector(logger *slog.Logger) (Collector, error) {
+	return &statCollector{
+		gpu:    nodeGPUSecondsDesc,
+		logger: logger,
+	}, nil
+}
+
 func (c *statCollector) Update(ch chan<- prometheus.Metric) error {
 	var (
 		count   C.mach_msg_type_number_t
