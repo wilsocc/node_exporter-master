@@ -92,9 +92,6 @@ func NewDrmCollector(logger *slog.Logger) (Collector, error) {
 	}, nil
 }
 
-func (c *drmCollector) Update(ch chan<- prometheus.Metric) error {
-	return c.updateAMDCards(ch)
-}
 
 func (c *drmCollector) updateAMDCards(ch chan<- prometheus.Metric) error {
 	vendor := "amd"
